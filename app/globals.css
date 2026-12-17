@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #111613; color: #e6e8e3; }
+input[type="range"] { accent-color: #6b9080; width: 100%; cursor: pointer; }
+:focus-visible { outline: 2px solid #6b9080; outline-offset: 2px; border-radius: 8px; }
+
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; transition: opacity 2.5s ease;
+  background: radial-gradient(ellipse 60% 45% at 50% 28%, rgba(107,144,128,.28), transparent 70%),
+              radial-gradient(ellipse 50% 40% at 80% 90%, rgba(196,154,92,.10), transparent 70%); }
+.glow[data-level="idle"] { opacity: .35; }
+.glow[data-level="audio"] { opacity: .65; animation: breathe 9s ease-in-out infinite; }
+.glow[data-level="focus"] { opacity: 1; animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.06); filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { .glow { animation: none !important; } }
